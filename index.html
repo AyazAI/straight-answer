@@ -1,0 +1,75 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Straight Answer: an AI you run with a ruler</title>
+<meta name="description" content="Drop in a spreadsheet and get a printed chart that makes predictions. Lay a ruler across it and read the answer. No screen, no battery.">
+<meta property="og:title" content="Straight Answer: an AI you run with a ruler">
+<meta property="og:description" content="Drop in a spreadsheet. Print the chart. Lay a ruler across it and read the prediction.">
+<meta property="og:image" content="https://ayazai.github.io/straight-answer/card.png">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='5' fill='%23ffc400'/%3E%3Cpath d='M7 5v22M25 5v22' stroke='%2317205c' stroke-width='2.5'/%3E%3Cpath d='M16 5v22' stroke='%23e0301e' stroke-width='3'/%3E%3Cpath d='M2 23 30 9' stroke='%231d8fe0' stroke-width='4'/%3E%3C/svg%3E">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header>
+  <h1>Straight Answer</h1>
+  <p>Drop in a spreadsheet. Get an AI you run with a ruler.</p>
+  <div class="load">
+    <button class="main" id="open">Open a CSV</button>
+    <button id="paste">Paste a table</button>
+    <input type="file" id="file" accept=".csv,.tsv,.txt,text/csv" hidden>
+  </div>
+</header>
+<nav aria-label="Examples"><span>Or try one:</span><span id="samples"></span></nav>
+<main>
+  <section class="stage">
+    <p class="problem" id="problem" role="alert" hidden></p>
+    <div class="paper"><svg id="sheet" xmlns="http://www.w3.org/2000/svg" role="group"></svg></div>
+    <p class="says" id="says" aria-live="polite"></p>
+  </section>
+  <aside>
+    <div class="acts">
+      <button id="print" class="main">Print it</button>
+      <button id="one">Try a hidden row</button>
+      <button id="test">Test all of them</button>
+      <button id="png">Save picture</button>
+      <button id="share">Copy link</button>
+    </div>
+    <div class="two">
+      <label>Paper <select id="paper"><option value="A4">A4</option><option value="Letter">US Letter</option><option value="A6">Pocket card</option></select></label>
+      <label>Way up <select id="turn"><option value="wide">Wide</option><option value="tall">Tall</option></select></label>
+    </div>
+    <div id="settings">
+      <label for="target">What should it answer?</label>
+      <select id="target"></select>
+      <label for="clues">How many clues?</label>
+      <select id="clues"><option value="2">Two (lay the ruler once)</option><option value="3">Three (lay it twice)</option></select>
+      <label for="hide">Which rows are hidden for the test?</label>
+      <select id="hide"><option value="random">A random 3 in 10</option><option value="last">The last 3 in 10</option></select>
+      <fieldset>
+        <legend>What may it use?</legend>
+        <p class="hint">Untick anything you won't know when you need the answer.</p>
+        <div id="use"></div>
+        <p class="hint" id="skipped"></p>
+      </fieldset>
+    </div>
+    <p id="received" hidden>Someone sent you this chart. The link holds the chart and its score. The rows it learned from stayed with whoever made it. To make your own, open a CSV or try an example.</p>
+    <div class="notes" id="notes"></div>
+  </aside>
+</main>
+<footer>Your spreadsheet stays in this tab. Nothing is uploaded. <a href="https://github.com/AyazAI/straight-answer">Code and method</a></footer>
+<dialog id="pastebox">
+  <form method="dialog">
+    <label for="pasted">Copy cells from any spreadsheet, with the column names on top, and paste them here.</label>
+    <textarea id="pasted" spellcheck="false"></textarea>
+    <div><button value="cancel">Cancel</button> <button value="ok" class="main">Use this table</button></div>
+  </form>
+</dialog>
+<script src="brain.js"></script>
+<script src="packed.js"></script>
+<script src="sheet.js"></script>
+<script src="page.js"></script>
+</body>
+</html>
